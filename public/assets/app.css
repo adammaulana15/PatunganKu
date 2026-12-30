@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+/* Palet: hijau pinus, zamrud, emas, koral */
+:root{--pine:#0B3B32;--g:#0E8F66;--gold:#F4B740;--coral:#E5604D;--ink:#13261F;--line:#DCE7E1;
+--bs-body-bg:#F4F7F5;--bs-body-color:#13261F;--bs-secondary-color:#5B6F67;--bs-border-color:#DCE7E1;--bs-link-color:#0B7353;--bs-link-color-rgb:11,115,83;--bs-link-hover-color-rgb:11,59,50;--bs-body-font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2,.h4,.h5,.num{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800}
+.num{font-variant-numeric:tabular-nums}
+.card{--bs-card-bg:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px #0b3b320d}
+.form-control,.form-select{background-color:#fff}
+.table{--bs-table-bg:#fff}
+.btn{border-radius:10px;font-weight:600}
+.btn-primary{--bs-btn-bg:#0E8F66;--bs-btn-border-color:#0E8F66;--bs-btn-hover-bg:#0B7353;--bs-btn-hover-border-color:#0B7353;--bs-btn-active-bg:#0B3B32}
+/* !important diperlukan: Bootstrap membuat offcanvas-lg transparan di layar lebar */
+aside.side{--bs-offcanvas-bg:#0B3B32;background-color:var(--pine)!important;width:250px}
+.side a,.side button{color:#D5E8E0;border-radius:10px;font-weight:600}
+.side a:hover{background:#ffffff1a;color:#fff}.side a.active{background:var(--gold);color:var(--pine)}.side button:hover{background:var(--coral);color:#fff}
+.lucide{width:18px;height:18px;vertical-align:-3px}
+.book{color:#fff;border-radius:22px;padding:1.75rem;background:radial-gradient(circle at 100% 0,#17A97866,transparent 55%),var(--pine);box-shadow:0 14px 30px #0b3b3333}
+.book .num{font-size:clamp(2.2rem,6vw,3.4rem);color:var(--gold)}
+.book .progress{background:#ffffff26}.book .progress-bar{background:var(--gold)!important}
+.book .btn-primary{--bs-btn-bg:#F4B740;--bs-btn-border-color:#F4B740;--bs-btn-color:#0B3B32;--bs-btn-hover-bg:#FFD070;--bs-btn-hover-border-color:#FFD070;--bs-btn-hover-color:#0B3B32}
+.book .btn-outline-dark{--bs-btn-color:#fff;--bs-btn-border-color:#ffffff80;--bs-btn-hover-bg:#fff;--bs-btn-hover-color:#0B3B32}
+.book .text-danger{color:#FFC1B8!important}
+.tile{display:block;height:100%;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.tile small,.tile .num{display:block}.tile .num{font-size:1.5rem;margin-top:.15rem;white-space:nowrap}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-4px);box-shadow:0 12px 24px #0b3b3324;border-color:var(--g)}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;margin-bottom:.75rem}
+.ico-g{background:#DDF4EA;color:#0B7353}.ico-c{background:#FDE5E1;color:#B93D2C}.ico-y{background:#FEF0CF;color:#8A5B00}
+.tabs .btn.active{background:var(--pine);border-color:var(--pine);color:#fff}
+.stamps{display:flex;gap:.6rem;overflow-x:auto;padding:.5rem .25rem}
+.stamp{flex:0 0 92px;background:#FDE5E1;color:#B93D2C;border:2px solid transparent;border-radius:14px;padding:.75rem .25rem;text-align:center;font-weight:700}
+.stamp.paid{background:#DDF4EA;color:#0B7353}.stamp.pending{background:#FEF0CF;color:#8A5B00}.stamp.on{border-color:var(--pine)}
+@media(min-width:992px){aside.side{min-height:100vh;flex:0 0 250px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}

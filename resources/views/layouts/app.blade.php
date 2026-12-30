@@ -1,0 +1,56 @@
+@extends('layouts.base')
+@section('body')
+@php
+$user = auth()->user();
+$menu = $user->isAdmin()
+    ? [['admin.dashboard','Dashboard','layout-dashboard'],['admin.members.index','Data Anggota','users'],['admin.bills.index','Tagihan Iuran','receipt'],['admin.payments.index','Pembayaran','credit-card'],['admin.transactions.index','Transaksi Kas','wallet'],['admin.reports.index','Laporan Keuangan','file-text'],['admin.settings.edit','Pengaturan','settings']]
+    : [['member.dashboard','Dashboard','layout-dashboard'],['member.profile','Profil Saya','user'],['member.bills','Tagihan Saya','receipt'],['member.history','Riwayat','history'],['member.transparency','Transparansi Kas','wallet']];
+$notif = $user->isAdmin() ? \App\Models\DuesBill::where('status','pending')->count() : $user->member->bills()->where('status','unpaid')->count();
+$theme = \App\Models\OrganizationSetting::first()?->themeShades();
+@endphp
+@if ($theme)
+<style>
+aside.side{--pine:{{ $theme[0] }};--bs-offcanvas-bg:{{ $theme[0] }}}
+:root{--pine:{{ $theme[0] }};--g:{{ $theme[1] }}}
+.side a.active{background:#fff;color:{{ $theme[0] }}}
+.book{background:linear-gradient(135deg,{{ $theme[1] }},{{ $theme[0] }} 70%)}
+.book .num{color:#fff}
+.btn-primary{--bs-btn-bg:{{ $theme[1] }};--bs-btn-border-color:{{ $theme[1] }};--bs-btn-hover-bg:{{ $theme[0] }};--bs-btn-hover-border-color:{{ $theme[0] }};--bs-btn-active-bg:{{ $theme[0] }}}
+a.tile:hover{border-color:{{ $theme[1] }}}
+</style>
+@endif
+<div class="d-lg-flex">
+  <aside class="offcanvas-lg offcanvas-start side" id="side">
+    <div class="p-3 w-100">
+      <div class="d-flex justify-content-between text-white fw-bold fs-5 mb-3"><img src="{{ asset('assets/logo-light.svg') }}" alt="Patunganku" height="34">
+        <button class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#side"></button></div>
+      <nav class="nav flex-column gap-1">
+        @foreach ($menu as [$route, $label, $icon])
+        <a class="nav-link {{ request()->routeIs(str_replace('.index', '.*', $route)) ? 'active' : '' }}" href="{{ route($route) }}"><i data-lucide="{{ $icon }}"></i> {{ $label }}</a>
+        @endforeach
+        <form method="post" action="{{ route('logout') }}">@csrf<button class="btn w-100 text-start"><i data-lucide="log-out"></i> Logout</button></form>
+      </nav>
+    </div>
+  </aside>
+  <div class="flex-grow-1 min-vw-0" style="min-width:0">
+    <header class="bg-white border-bottom p-3 d-flex align-items-center gap-3">
+      <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#side"><i data-lucide="menu"></i></button>
+      <div class="me-auto"><h1 class="h5 mb-0">@yield('title')</h1><small class="text-secondary">{{ $user->isAdmin() ? 'Admin' : 'Anggota' }} / @yield('title')</small></div>
+      <a class="text-secondary" title="Notifikasi" href="{{ route($user->isAdmin() ? 'admin.payments.index' : 'member.bills', $user->isAdmin() ? ['status' => 'pending'] : []) }}"><i data-lucide="bell"></i>@if ($notif)<span class="badge bg-danger">{{ $notif }}</span>@endif</a>
+      <div class="text-end small"><i data-lucide="circle-user"></i> <b>{{ $user->name }}</b><br>{{ $user->isAdmin() ? 'Bendahara' : 'Anggota' }}</div>
+    </header>
+    <main class="p-3 p-lg-4">
+      @php($org = \App\Models\OrganizationSetting::first())
+      @if ($org?->expires_at)
+      <div class="alert {{ $org->expires_at->lte(now()->addDays(30)) ? 'alert-warning' : 'alert-light border' }}">
+        <b>{{ $org->name }}</b>. Seluruh akun dan data dihapus permanen pada <b>{{ $org->expires_at->format('d-m-Y') }}</b>.
+        @if ($user->isAdmin())
+        <br>Kode gabung: <b class="user-select-all">{{ $org->join_code }}</b>.
+        <a href="{{ route('admin.reports.csv', ['period' => 'custom', 'from' => '2000-01-01', 'to' => date('Y-m-d')]) }}">Unduh cadangan transaksi (CSV)</a>
+        @endif
+      </div>
+      @endif
+      @include('partials.errors') @yield('content')</main>
+  </div>
+</div>
+@endsection

@@ -1,0 +1,65 @@
+<?php
+
+use App\Http\Controllers\Admin\BillController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\DuesTypeController;
+use App\Http\Controllers\Admin\MemberController;
+use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\TransactionController;
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Member\MemberAreaController;
+use App\Http\Controllers\PaymentProofController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', fn () => view()->exists('landing') ? view('landing') : 'Backend Tahap 2 aktif.')->name('home');
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/dashboard', fn () => redirect()->route(
+        auth()->user()->isAdmin() ? 'admin.dashboard' : 'member.dashboard'
+    ))->name('dashboard');
+    Route::get('/payment-proofs/{bill}', PaymentProofController::class)->name('payment-proofs.show');
+
+    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/dashboard', DashboardController::class)->name('dashboard');
+        Route::resource('members', MemberController::class)->except('show');
+        Route::resource('bills', BillController::class)->except('show');
+        Route::controller(DuesTypeController::class)->prefix('iuran/{type}')->name('dues.')->group(function () {
+            Route::get('/', 'show')->name('show');
+            Route::get('/edit', 'edit')->name('edit');
+            Route::put('/', 'update')->name('update');
+            Route::delete('/', 'destroy')->name('destroy');
+            Route::post('/tagih', 'generate')->name('generate');
+        });
+        Route::get('/payments', [PaymentController::class, 'index'])->name('payments.index');
+        Route::get('/payments/{bill}', [PaymentController::class, 'show'])->name('payments.show');
+        Route::post('/payments/{bill}/approve', [PaymentController::class, 'approve'])->name('payments.approve');
+        Route::post('/payments/{bill}/reject', [PaymentController::class, 'reject'])->name('payments.reject');
+        Route::resource('transactions', TransactionController::class)->except('show');
+        Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/pdf', [ReportController::class, 'pdf'])->name('reports.pdf');
+        Route::get('/reports/csv', [ReportController::class, 'csv'])->name('reports.csv');
+        Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
+        Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+    });
+
+    Route::middleware('role:member')->prefix('member')->name('member.')->controller(MemberAreaController::class)->group(function () {
+        Route::get('/dashboard', 'dashboard')->name('dashboard');
+        Route::get('/profile', 'profile')->name('profile');
+        Route::put('/profile', 'updateProfile')->name('profile.update');
+        Route::get('/bills', 'bills')->name('bills');
+        Route::get('/history', 'history')->name('history');
+        Route::get('/transparency', 'transparency')->name('transparency');
+        Route::get('/bills/{bill}/pay', 'payForm')->name('pay.form');
+        Route::post('/bills/{bill}/pay', 'pay')->name('pay');
+    });
+});
