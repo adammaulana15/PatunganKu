@@ -31,3 +31,37 @@ a.tile:hover,a.tile:focus-visible{transform:translateY(-4px);box-shadow:0 12px 2
 .stamp.paid{background:#DDF4EA;color:#0B7353}.stamp.pending{background:#FEF0CF;color:#8A5B00}.stamp.on{border-color:var(--pine)}
 @media(min-width:992px){aside.side{min-height:100vh;flex:0 0 250px}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
+
+/* Login dan daftar */
+.au{display:flex;min-height:100vh}
+.au-side{display:none;position:sticky;top:0;height:100vh;flex:0 0 44%;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:3rem;color:#fff;background:radial-gradient(circle at 100% 100%,#F4B74040,transparent 45%),radial-gradient(circle at 90% 0,#17A97880,transparent 55%),#0B3B32}
+.au-side h2{font-size:2.6rem;line-height:1.15}
+.au-point{display:flex;align-items:center;gap:.8rem;margin-top:1rem;font-weight:600}
+.au-point span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#ffffff1f;color:#F4B740}
+.au-main{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem 1.25rem;background:#fff}
+.au-box{width:100%;max-width:440px}
+.au .form-control{padding:.7rem .9rem;border-radius:12px;font-size:1rem}
+.au .form-control:focus{border-color:#0E8F66;box-shadow:0 0 0 4px #0e8f6622}
+.au-input{position:relative}.au-input input[type=password],.au-input input[type=password]+.au-eye{padding-right:3rem}
+.au-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:none;color:#5B6F67;padding:0!important}
+.au-role{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.au-role label{display:flex;flex-direction:column;gap:.15rem;padding:.9rem;border:2px solid #DCE7E1;border-radius:14px;cursor:pointer}
+.au-role .btn-check:checked+label{border-color:#0E8F66;background:#DDF4EA}
+.au-role .btn-check:focus-visible+label{outline:3px solid #F4B740}
+@media(min-width:992px){.au-side{display:flex}}
+
+/* Tampilan ponsel untuk dashboard */
+@media(max-width:575.98px){
+  header.border-bottom{position:sticky;top:0;z-index:20;padding:.65rem .75rem!important;gap:.65rem!important}
+  header.border-bottom>.me-auto{min-width:0}header.border-bottom>.me-auto small,header.border-bottom>.text-end{display:none}
+  main.p-3{padding:.75rem!important}
+  main .alert{font-size:.85rem;padding:.7rem .85rem;overflow-wrap:anywhere}
+  .book{padding:1.15rem;border-radius:18px}.book .num{font-size:2.1rem}.book h2{font-size:1.3rem}
+  .book .d-flex.flex-wrap{display:grid!important;grid-template-columns:1fr}
+  main .row>.col-6,main .row>.col-sm-6{flex:0 0 50%;max-width:50%}
+  main .row.g-3{--bs-gutter-x:.6rem;--bs-gutter-y:.6rem}
+  .tile{padding:.8rem}.tile .num{font-size:1.1rem;white-space:normal;overflow-wrap:anywhere}.ico{width:34px;height:34px;margin-bottom:.5rem}
+  main .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.25rem}.tabs .btn{white-space:nowrap}
+  main form.d-flex.flex-wrap>.form-control,main form.d-flex.flex-wrap>.form-select{width:100%!important}
+  .table{font-size:.85rem}.table th,.table td{white-space:nowrap}
+}
