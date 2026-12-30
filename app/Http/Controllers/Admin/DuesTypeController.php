@@ -25,11 +25,19 @@ class DuesTypeController extends Controller
 
     public function update(Request $request, DuesType $type)
     {
-        $type->update($request->validate([
+        $wasActive = $type->is_active;
+        $type->fill($request->validate([
             'name' => ['required', 'string', 'max:100', Rule::unique('dues_types')->where('organization_id', $type->organization_id)->ignore($type->id)],
             'description' => ['nullable', 'string', 'max:255'],
             'amount' => ['required', 'integer', 'min:1', 'max:100000000'],
+            'is_active' => ['sometimes', 'boolean'],
         ]));
+
+        // Masa jeda tidak ditagihkan saat iuran diaktifkan kembali.
+        if (! $wasActive && $type->is_active && $type->isAutomatic()) {
+            $type->generated_until = today()->subDays($type->frequency === 'daily' ? 1 : 7);
+        }
+        $type->save();
 
         return redirect()->route('admin.dues.show', $type)->with('success', 'Iuran diperbarui. Nominal baru berlaku untuk tagihan berikutnya.');
     }

@@ -20,8 +20,8 @@
 <p class="text-secondary mb-1">Ketuk bulan untuk melihat rinciannya.</p>
 <div class="stamps">
   @forelse ($timeline as $bill)
-  <button type="button" class="stamp {{ $bill->status }}" data-info="{{ $bill->type?->name }}, {{ $names[$bill->month] }} {{ $bill->year }}: Rp {{ number_format($bill->amount,0,',','.') }} - {{ $bill->statusLabel() }}">
-    {{ $bill->type?->name }}<br>{{ $names[$bill->month] }} {{ $bill->year }}<br><small>{{ $bill->status === 'paid' ? 'LUNAS' : ($bill->status === 'pending' ? 'DICEK' : 'BELUM') }}</small></button>
+  <button type="button" class="stamp {{ $bill->status }}" data-info="{{ $bill->type?->name }}, {{ $bill->periodLabel() }}: Rp {{ number_format($bill->amount,0,',','.') }} - {{ $bill->statusLabel() }}">
+    {{ $bill->type?->name }}<br>{{ $bill->periodLabel() }}<br><small>{{ $bill->status === 'paid' ? 'LUNAS' : ($bill->status === 'pending' ? 'DICEK' : 'BELUM') }}</small></button>
   @empty <p class="text-secondary">Belum ada tagihan dari bendahara.</p>
   @endforelse
 </div>

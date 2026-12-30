@@ -32,7 +32,7 @@ class BillController extends Controller
             'name' => ['required', 'string', 'max:100', Rule::unique('dues_types')->where('organization_id', $request->user()->organization_id)],
             'description' => ['nullable', 'string', 'max:255'],
             'amount' => ['required', 'integer', 'min:1', 'max:100000000'],
-            'frequency' => ['required', 'in:monthly,once'],
+            'frequency' => ['required', 'in:daily,weekly,monthly,once'],
             'due_date' => ['required', 'date'],
             'member_id' => ['nullable', Rule::exists('members', 'id')->where('organization_id', $request->user()->organization_id)],
         ]);

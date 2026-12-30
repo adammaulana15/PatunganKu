@@ -12,7 +12,20 @@ class DuesBill extends Model
 
     protected $with = ['type'];
 
-    protected $fillable = ['dues_type_id', 'member_id', 'month', 'year', 'amount', 'due_date'];
+    protected $fillable = ['dues_type_id', 'member_id', 'month', 'year', 'amount', 'due_date', 'period'];
+
+    protected static function booted(): void
+    {
+        static::creating(function (DuesBill $bill) {
+            $type = DuesType::withoutGlobalScopes()->find($bill->dues_type_id);
+            if ($type && ! $bill->period) {
+                $date = $type->frequency === 'monthly'
+                    ? \Illuminate\Support\Carbon::create($bill->year, $bill->month, 1)
+                    : \Illuminate\Support\Carbon::parse($bill->due_date);
+                $bill->period = $type->periodFor($date);
+            }
+        });
+    }
 
     protected $attributes = ['status' => 'unpaid'];
 
@@ -28,7 +41,12 @@ class DuesBill extends Model
 
     public function periodLabel(): string
     {
-        return $this->type?->frequency === 'once' ? 'Sekali bayar' : "{$this->month}/{$this->year}";
+        return match ($this->type?->frequency) {
+            'daily' => $this->due_date->format('d-m-Y'),
+            'weekly' => 'Minggu '.$this->due_date->isoWeek().'/'.$this->due_date->isoWeekYear(),
+            'once' => 'Sekali bayar',
+            default => "{$this->month}/{$this->year}",
+        };
     }
 
     public function member()
