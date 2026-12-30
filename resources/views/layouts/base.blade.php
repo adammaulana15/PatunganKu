@@ -2,7 +2,10 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>@yield('title', 'Kas UKM') - Kas UKM</title>
+<title>@yield('title', 'Beranda') - Patunganku</title>
+<link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
+<link rel="icon" type="image/svg+xml" href="{{ asset('assets/icon.svg') }}?v=2">
+<link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/bootstrap.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/app.css') }}">
 </head>
