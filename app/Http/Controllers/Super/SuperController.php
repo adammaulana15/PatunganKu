@@ -58,15 +58,35 @@ class SuperController extends Controller
     {
         $days = (int) $request->query('offline');
         $search = $request->string('search')->toString();
-        $users = User::query()
-            ->when($search, fn ($q) => $q->where(fn ($w) => $w->whereLike('name', "%$search%")->orWhereLike('email', "%$search%")))
+        $role = $request->query('role');
+        $users = User::with('member')
+            ->when($search, fn ($q) => $q->where(fn ($w) => $w->whereLike('name', "%$search%")->orWhereLike('email', "%$search%")
+                ->orWhereHas('member', fn ($m) => $m->whereLike('whatsapp', "%$search%")->orWhereLike('nim', "%$search%"))))
+            ->when(in_array($role, ['admin', 'member'], true), fn ($q) => $q->where('role', $role))
             ->when($days > 0, fn ($q) => $q->where(fn ($w) => $w->where('last_seen_at', '<', now()->subDays($days))
                 ->orWhere(fn ($n) => $n->whereNull('last_seen_at')->where('created_at', '<', now()->subDays($days)))))
-            ->orderByDesc('last_seen_at')->paginate(20)->withQueryString();
+            ->latest()->paginate(20)->withQueryString();
+
+        $signups = collect(range(13, 0))->map(function (int $i) {
+            $day = today()->subDays($i);
+
+            return ['label' => $day->format('d/m'), 'total' => User::whereDate('created_at', $day)->count()];
+        });
 
         return view('super.users', [
             'users' => $users,
             'groups' => OrganizationSetting::whereKey($users->pluck('organization_id'))->get()->keyBy('id'),
+            'signups' => $signups,
+            'admins' => User::where('role', 'admin')->count(),
+            'members' => User::where('role', 'member')->count(),
+            'stats' => [
+                'Total akun' => User::count(),
+                'Online sekarang' => User::where('last_seen_at', '>=', now()->subMinutes(5))->count(),
+                'Aktif 7 hari' => User::where('last_seen_at', '>=', now()->subDays(7))->count(),
+                'Daftar 7 hari terakhir' => User::where('created_at', '>=', now()->subDays(7))->count(),
+                'Tidak aktif 30 hari' => User::where('last_seen_at', '<', now()->subDays(30))->count(),
+                'Belum tercatat aktif' => User::whereNull('last_seen_at')->count(),
+            ],
         ]);
     }
 

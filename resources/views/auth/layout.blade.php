@@ -14,6 +14,7 @@
   </aside>
   <main class="au-main">
     <div class="au-box">
+      <a class="btn btn-sm btn-outline-secondary mb-3" href="{{ route('home') }}"><i data-lucide="arrow-left"></i> Kembali ke beranda</a>
       <a class="d-lg-none d-block mb-4" href="{{ route('home') }}"><img src="{{ asset('assets/logo.svg') }}" alt="Patunganku" height="40"></a>
       @yield('form')
     </div>
