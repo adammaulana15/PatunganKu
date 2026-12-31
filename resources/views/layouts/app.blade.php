@@ -13,7 +13,6 @@ $theme = \App\Models\OrganizationSetting::first()?->themeShades();
 aside.side{--pine:{{ $theme[0] }};--bs-offcanvas-bg:{{ $theme[0] }}}
 :root{--pine:{{ $theme[0] }};--g:{{ $theme[1] }}}
 .side a.active{background:#fff;color:{{ $theme[0] }}}
-.book{background:linear-gradient(135deg,{{ $theme[1] }},{{ $theme[0] }} 70%)}
 .book .num{color:#fff}
 .btn-primary{--bs-btn-bg:{{ $theme[1] }};--bs-btn-border-color:{{ $theme[1] }};--bs-btn-hover-bg:{{ $theme[0] }};--bs-btn-hover-border-color:{{ $theme[0] }};--bs-btn-active-bg:{{ $theme[0] }}}
 a.tile:hover{border-color:{{ $theme[1] }}}
@@ -22,7 +21,7 @@ a.tile:hover{border-color:{{ $theme[1] }}}
 <div class="d-lg-flex">
   <aside class="offcanvas-lg offcanvas-start side" id="side">
     <div class="p-3 w-100">
-      <div class="d-flex justify-content-between text-white fw-bold fs-5 mb-3"><img src="{{ asset('assets/logo-light.svg') }}" alt="Patunganku" height="34">
+      <div class="d-flex justify-content-between text-white fw-bold fs-5 mb-3"><img class="logo-full" src="{{ asset('assets/logo-light.svg') }}" alt="Patunganku" height="34"><img class="logo-mini" src="{{ asset('assets/icon.svg') }}" alt="Patunganku" width="46" height="46">
         <button class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#side"></button></div>
       <nav class="nav flex-column gap-1">
         @foreach ($menu as [$route, $label, $icon])
@@ -37,7 +36,10 @@ a.tile:hover{border-color:{{ $theme[1] }}}
       <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#side"><i data-lucide="menu"></i></button>
       <div class="me-auto"><h1 class="h5 mb-0">@yield('title')</h1><small class="text-secondary">{{ $user->isAdmin() ? 'Admin' : 'Anggota' }} / @yield('title')</small></div>
       <a class="text-secondary" title="Notifikasi" href="{{ route($user->isAdmin() ? 'admin.payments.index' : 'member.bills', $user->isAdmin() ? ['status' => 'pending'] : []) }}"><i data-lucide="bell"></i>@if ($notif)<span class="badge bg-danger">{{ $notif }}</span>@endif</a>
-      <div class="text-end small"><i data-lucide="circle-user"></i> <b>{{ $user->name }}</b><br>{{ $user->isAdmin() ? 'Bendahara' : 'Anggota' }}</div>
+      <a class="user-chip" href="{{ route($user->isAdmin() ? 'photo.edit' : 'member.profile') }}" title="Profil saya">
+        <span class="user-name"><b>{{ $user->name }}</b><small>{{ $user->isAdmin() ? 'Bendahara' : 'Anggota' }}</small></span>
+        @include('partials.avatar', ['size' => 48])
+      </a>
     </header>
     <main class="p-3 p-lg-4">
       @php($org = \App\Models\OrganizationSetting::first())

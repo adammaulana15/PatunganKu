@@ -65,3 +65,44 @@ a.tile:hover,a.tile:focus-visible{transform:translateY(-4px);box-shadow:0 12px 2
   main form.d-flex.flex-wrap>.form-control,main form.d-flex.flex-wrap>.form-select{width:100%!important}
   .table{font-size:.85rem}.table th,.table td{white-space:nowrap}
 }
+
+/* Profil di header */
+.user-chip{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:inherit}
+.user-name{text-align:right;line-height:1.25}.user-name b,.user-name small{display:block}.user-name small{color:#5B6F67}
+.avatar{display:inline-grid;place-items:center;flex:0 0 auto;border-radius:50%;overflow:hidden;background:#DDF4EA;color:#0B7353;font-weight:800;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--g,#0E8F66)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+@media(max-width:575.98px){.user-name{display:none}.user-chip .avatar{width:40px!important;height:40px!important}}
+
+/* Gaya gradasi, senada dengan halaman masuk */
+body{background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--g) 14%,transparent),transparent 35%),radial-gradient(circle at 0 100%,#F4B74022,transparent 35%),#F4F7F5;background-attachment:fixed}
+aside.side,.book{background-image:radial-gradient(circle at 100% 100%,#F4B74040,transparent 45%),radial-gradient(circle at 90% 0,color-mix(in srgb,var(--g) 65%,transparent),transparent 55%)!important;background-color:var(--pine)!important}
+.book{border:0;border-radius:26px;box-shadow:0 20px 40px -18px var(--pine)}
+header.border-bottom{position:sticky;top:0;z-index:20;background:#ffffffcc!important;backdrop-filter:blur(12px);border-color:#ffffff!important}
+.card{border:1px solid #ffffff;border-radius:22px;box-shadow:0 10px 30px -16px #0b3b3340}
+a.tile{background-image:linear-gradient(150deg,#fff 55%,color-mix(in srgb,var(--g) 10%,#fff))}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-4px);box-shadow:0 18px 32px -16px #0b3b3366}
+.ico{border-radius:14px;box-shadow:inset 0 0 0 1px #ffffffaa}
+.ico-g{background:linear-gradient(135deg,#E4F8EF,#BFECD8)}.ico-c{background:linear-gradient(135deg,#FFEDEA,#FBCFC8)}.ico-y{background:linear-gradient(135deg,#FFF6DF,#FDE4A6)}
+.btn{border-radius:999px}
+.btn-primary{background-image:linear-gradient(135deg,#ffffff26,transparent 60%)}
+.book .btn-primary{background-image:linear-gradient(135deg,#FFD57A,#F4B740)}
+.tabs .btn.active{background-image:linear-gradient(135deg,var(--g),var(--pine));border-color:transparent}
+.table thead th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6F67;background:#F1F7F4;border-bottom:0}
+.form-control,.form-select{border-radius:12px}
+.alert{border-radius:16px}
+main>.row,main>.card,main>.book{animation:naik .45s ease-out backwards}
+main>.row{animation-delay:.08s}
+@keyframes naik{from{opacity:0;transform:translateY(14px)}}
+.logo-mini{display:none}
+
+/* Panel samping ramping di komputer */
+@media(min-width:992px){
+  aside.side{flex:0 0 96px;width:96px;position:sticky;top:0;height:100vh;min-height:0;overflow-y:auto}
+  aside.side>div{padding:.75rem .5rem!important;text-align:center}
+  .side .logo-full{display:none}.side .logo-mini{display:inline-block;margin-bottom:.75rem}
+  .side .badge{font-size:.55rem;margin:0 0 .5rem!important;padding:.35rem 0!important}
+  .side .nav-link,.side .nav .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;padding:.6rem .2rem!important;font-size:.68rem;line-height:1.2;text-align:center!important;border-radius:16px;width:100%}
+  .side .nav .lucide{width:22px;height:22px}
+}
+@media(prefers-reduced-motion:reduce){main>.row,main>.card,main>.book{animation:none}}
+@media(min-width:992px){aside.side>div>.d-flex{justify-content:center!important;margin-bottom:0!important}}

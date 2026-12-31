@@ -4,7 +4,7 @@
 <div class="d-lg-flex">
   <aside class="offcanvas-lg offcanvas-start side" id="side">
     <div class="p-3 w-100">
-      <img src="{{ asset('assets/logo-light.svg') }}" alt="Patunganku" height="34">
+      <img class="logo-full" src="{{ asset('assets/logo-light.svg') }}" alt="Patunganku" height="34"><img class="logo-mini" src="{{ asset('assets/icon.svg') }}" alt="Patunganku" width="46" height="46">
       <div class="badge bg-warning text-dark d-block my-3 py-2">SUPER ADMIN</div>
       <nav class="nav flex-column gap-1">
         @foreach ($menu as $route => [$label, $icon])
