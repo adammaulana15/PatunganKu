@@ -31,6 +31,15 @@ html{scroll-behavior:smooth}
 .reveal.wait{opacity:0;transform:translateY(28px)}.reveal{transition:opacity .6s,transform .6s}
 @keyframes float{50%{transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lp-glass{animation:none}.reveal{transition:none}}
+.lp-actions{display:flex;flex-wrap:wrap;gap:.9rem}
+@media(max-width:575.98px){
+  .lp-hero{padding:2.75rem 0 3.5rem;border-radius:0 0 28px 28px}
+  .lp-hero .container{padding-left:1.25rem;padding-right:1.25rem}
+  .lp-hero h1{font-size:1.75rem;max-width:none}
+  .lp-actions{flex-direction:column}.lp-actions .btn{width:100%;padding-top:.75rem!important;padding-bottom:.75rem!important}
+  .lp-glass{padding:1.1rem;border-radius:20px;animation:none}
+  .lp-nav .btn{padding:.35rem .8rem;font-size:.85rem}.lp-nav img{height:30px}
+}
 </style>
 <div class="lp">
 <nav class="lp-nav"><div class="container d-flex align-items-center gap-3 py-2">
@@ -44,8 +53,10 @@ html{scroll-behavior:smooth}
   <div class="col-lg-7">
     <h1>Kelola Kas Organisasi Lebih Mudah dan Transparan.</h1>
     <p class="lp-lead mt-3 mb-4">Sistem pencatatan kas dan iuran anggota yang membantu organisasi mengelola keuangan secara digital, praktis, dan transparan.</p>
-    <a class="btn btn-warning fw-bold px-4 py-2" href="{{ route('register') }}">Buat kelompok gratis</a>
-    <a class="btn btn-outline-light px-4 py-2 ms-1" href="#cara">Lihat cara kerja</a>
+    <div class="lp-actions">
+      <a class="btn btn-warning fw-bold px-4 py-2" href="{{ route('register') }}">Buat kelompok gratis</a>
+      <a class="btn btn-outline-light px-4 py-2" href="#cara">Lihat cara kerja</a>
+    </div>
   </div>
   <div class="col-lg-5"><div class="lp-glass ms-lg-auto" style="max-width:560px">
     <small>Coba ketuk anggota (simulasi)</small>
