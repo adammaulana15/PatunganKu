@@ -95,14 +95,23 @@ main>.row{animation-delay:.08s}
 @keyframes naik{from{opacity:0;transform:translateY(14px)}}
 .logo-mini{display:none}
 
-/* Panel samping ramping di komputer */
-@media(min-width:992px){
-  aside.side{flex:0 0 96px;width:96px;position:sticky;top:0;height:100vh;min-height:0;overflow-y:auto}
-  aside.side>div{padding:.75rem .5rem!important;text-align:center}
-  .side .logo-full{display:none}.side .logo-mini{display:inline-block;margin-bottom:.75rem}
-  .side .badge{font-size:.55rem;margin:0 0 .5rem!important;padding:.35rem 0!important}
-  .side .nav-link,.side .nav .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;padding:.6rem .2rem!important;font-size:.68rem;line-height:1.2;text-align:center!important;border-radius:16px;width:100%}
-  .side .nav .lucide{width:22px;height:22px}
-}
 @media(prefers-reduced-motion:reduce){main>.row,main>.card,main>.book{animation:none}}
-@media(min-width:992px){aside.side>div>.d-flex{justify-content:center!important;margin-bottom:0!important}}
+
+/* Panel samping: lebar atau ikon saja */
+.side-inner{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;padding:1rem;overflow-y:auto}
+.side-brand{display:flex;align-items:center;margin-bottom:1.25rem}
+.side .nav-link{display:flex;align-items:center;gap:.75rem;padding:.65rem .8rem;border-radius:14px;white-space:nowrap}
+.side .nav>.mt-auto{padding-top:.65rem}
+.side .lucide{width:20px;height:20px;flex:0 0 auto}
+.side-toggle{display:none}
+@media(min-width:992px){
+  aside.side{position:sticky;top:0;height:100vh;min-height:0;flex:0 0 250px;width:250px;transition:width .2s,flex-basis .2s}
+  .side-toggle{display:inline-flex}
+  .side-mini aside.side{flex-basis:78px;width:78px}
+  .side-mini .side-inner{padding:1rem .6rem}
+  .side-mini .side-brand{justify-content:center}
+  .side-mini .logo-full,.side-mini .side .badge,.side-mini .side .nav-link span{display:none}
+  .side-mini .logo-mini{display:block}
+  .side-mini .side .nav-link{justify-content:center;padding-left:0;padding-right:0}
+}
+@media(prefers-reduced-motion:reduce){aside.side{transition:none!important}}

@@ -20,19 +20,22 @@ a.tile:hover{border-color:{{ $theme[1] }}}
 @endif
 <div class="d-lg-flex">
   <aside class="offcanvas-lg offcanvas-start side" id="side">
-    <div class="p-3 w-100">
-      <div class="d-flex justify-content-between text-white fw-bold fs-5 mb-3"><img class="logo-full" src="{{ asset('assets/logo-light.svg') }}" alt="Patunganku" height="34"><img class="logo-mini" src="{{ asset('assets/icon.svg') }}" alt="Patunganku" width="46" height="46">
-        <button class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#side"></button></div>
-      <nav class="nav flex-column gap-1">
+    <div class="side-inner">
+      <div class="side-brand">
+        <img class="logo-full" src="{{ asset('assets/logo-light.svg') }}" alt="Patunganku" height="34"><img class="logo-mini" src="{{ asset('assets/icon.svg') }}" alt="Patunganku" width="42" height="42">
+        <button class="btn-close btn-close-white d-lg-none ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#side"></button>
+      </div>
+      <nav class="nav flex-column gap-1 flex-grow-1 flex-nowrap">
         @foreach ($menu as [$route, $label, $icon])
-        <a class="nav-link {{ request()->routeIs(str_replace('.index', '.*', $route)) ? 'active' : '' }}" href="{{ route($route) }}"><i data-lucide="{{ $icon }}"></i> {{ $label }}</a>
+        <a class="nav-link {{ $route === 'admin.settings.edit' ? 'mt-auto' : '' }} {{ request()->routeIs(str_replace('.index', '.*', $route)) ? 'active' : '' }}" href="{{ route($route) }}" title="{{ $label }}"><i data-lucide="{{ $icon }}"></i><span>{{ $label }}</span></a>
         @endforeach
-        <form method="post" action="{{ route('logout') }}">@csrf<button class="btn w-100 text-start"><i data-lucide="log-out"></i> Logout</button></form>
+        <form class="{{ $user->isAdmin() ? '' : 'mt-auto' }}" method="post" action="{{ route('logout') }}">@csrf<button class="btn nav-link w-100 text-start" title="Logout"><i data-lucide="log-out"></i><span>Logout</span></button></form>
       </nav>
     </div>
   </aside>
   <div class="flex-grow-1 min-vw-0" style="min-width:0">
     <header class="bg-white border-bottom p-3 d-flex align-items-center gap-3">
+      @include('partials.side-toggle')
       <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#side"><i data-lucide="menu"></i></button>
       <div class="me-auto"><h1 class="h5 mb-0">@yield('title')</h1><small class="text-secondary">{{ $user->isAdmin() ? 'Admin' : 'Anggota' }} / @yield('title')</small></div>
       <a class="text-secondary" title="Notifikasi" href="{{ route($user->isAdmin() ? 'admin.payments.index' : 'member.bills', $user->isAdmin() ? ['status' => 'pending'] : []) }}"><i data-lucide="bell"></i>@if ($notif)<span class="badge bg-danger">{{ $notif }}</span>@endif</a>
