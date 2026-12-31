@@ -6,9 +6,17 @@
 html{scroll-behavior:smooth}
 .lp{font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden}
 .lp h1,.lp h2{font-weight:800;letter-spacing:-.02em}
-.lp section{scroll-margin-top:80px}
+.lp section{scroll-margin-top:80px;padding-top:2.25rem!important;padding-bottom:2.25rem!important}
+.lp .container{max-width:1480px;padding-left:clamp(1rem,4vw,3rem);padding-right:clamp(1rem,4vw,3rem)}
+.lp-strip{margin-top:-3rem;position:relative;z-index:2}
+.lp-strip .lp-card{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.3rem}
+.lp-strip .ico,.lp-list .ico{margin:0;flex:0 0 auto}
+.lp-list{display:flex;gap:.9rem;align-items:center;margin-top:1rem}
+.lp-step-card{width:100%;height:100%;text-align:left;border:2px solid transparent;cursor:pointer;color:inherit}
+.lp-step-card.on{border-color:#0E8F66;background:linear-gradient(150deg,#fff,#DDF4EA)}
+.lp-big{font-size:2.4rem;font-weight:800;color:#DCE7E1;margin-left:auto}
 .lp-nav{position:sticky;top:0;z-index:30;background:#ffffffcc;backdrop-filter:blur(14px)}
-.lp-hero{color:#fff;padding:5rem 0 6rem;background:radial-gradient(circle at var(--x,100%) var(--y,100%),#F4B74055,transparent 35%),radial-gradient(circle at 90% 0,#17A97899,transparent 55%),#0B3B32;border-radius:0 0 42px 42px}
+.lp-hero{color:#fff;padding:4rem 0 6rem;background:radial-gradient(circle at var(--x,100%) var(--y,100%),#F4B74055,transparent 35%),radial-gradient(circle at 90% 0,#17A97899,transparent 55%),#0B3B32;border-radius:0 0 42px 42px}
 .lp-hero h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.08}
 .lp-glass{background:#fff;color:#13261F;border-radius:28px;padding:1.5rem;box-shadow:0 30px 60px -20px #00000066;animation:float 6s ease-in-out infinite}
 .lp-glass:hover,.lp-glass:focus-within{animation-play-state:paused}
@@ -37,7 +45,7 @@ html{scroll-behavior:smooth}
     <a class="btn btn-lg btn-warning fw-bold" href="{{ route('register') }}">Buat kelompok gratis</a>
     <a class="btn btn-lg btn-outline-light ms-1" href="#cara">Lihat cara kerja</a>
   </div>
-  <div class="col-lg-5"><div class="lp-glass">
+  <div class="col-lg-5"><div class="lp-glass ms-lg-auto" style="max-width:560px">
     <small>Coba ketuk anggota (simulasi)</small>
     <div class="fs-1 fw-bold" id="saldo" aria-live="polite">Rp 0</div>
     <div class="progress" style="height:10px"><div class="progress-bar bg-success" id="bar" style="width:0"></div></div>
@@ -45,28 +53,43 @@ html{scroll-behavior:smooth}
   </div></div>
 </div></div></header>
 
+<div class="container lp-strip"><div class="row g-3">
+@foreach ([['school', 'Kelas', 'Iuran kas dan kegiatan', 'g'], ['building-2', 'Organisasi', 'Iuran anggota rutin', 'y'], ['bike', 'Komunitas', 'Kaos, acara, dan patungan', 'c'], ['home', 'Warga', 'Iuran lingkungan', 'g']] as [$icon, $title, $text, $tone])
+<div class="col-6 col-lg-3"><div class="lp-card"><span class="ico ico-{{ $tone }}"><i data-lucide="{{ $icon }}"></i></span><div><b class="d-block">{{ $title }}</b><small class="text-secondary">{{ $text }}</small></div></div></div>
+@endforeach
+</div></div>
+
 <section class="container py-5" id="fitur"><h2 class="text-center mb-4">Fitur unggulan</h2><div class="row g-4">
 @foreach ([['calendar-clock', 'Iuran fleksibel', 'Harian, mingguan, bulanan, atau sekali bayar.'], ['upload-cloud', 'Bukti transfer', 'Diunggah anggota dan hanya dilihat pemilik serta pengelola.'], ['line-chart', 'Laporan jelas', 'Grafik kas serta unduhan PDF dan CSV.'], ['key-round', 'Kode gabung', 'Data setiap kelompok terpisah.'], ['palette', 'Warna sendiri', 'Dashboard mengikuti warna kelompok Anda.'], ['eye', 'Kas transparan', 'Anggota dapat memantau pemasukan dan pengeluaran.']] as [$icon, $title, $text])
 <div class="col-sm-6 col-lg-4 reveal"><div class="lp-card"><span class="ico ico-g"><i data-lucide="{{ $icon }}"></i></span><h3 class="h5 fw-bold">{{ $title }}</h3><p class="mb-0 text-secondary">{{ $text }}</p></div></div>
 @endforeach
 </div></section>
 
-<section class="container py-5 text-center reveal" id="cara"><h2 class="mb-4">Cara kerja</h2>
-  <div class="d-flex flex-wrap justify-content-center gap-2" id="steps">
-    <button class="lp-step on" data-t="Pengelola mendaftarkan kelompok, mendapat kode gabung, lalu membagikannya kepada anggota.">1. Buat kelompok</button>
-    <button class="lp-step" data-t="Pengelola membuat iuran beserta nominal per orang. Anggota melihat tagihannya masing-masing.">2. Buat iuran</button>
-    <button class="lp-step" data-t="Anggota mentransfer lalu mengunggah bukti. Setelah disetujui, saldo bertambah otomatis.">3. Bayar dan verifikasi</button>
-  </div>
-  <p class="lp-card fs-5 mt-4 mx-auto" id="stepText" aria-live="polite" style="max-width:42rem">Pengelola mendaftarkan kelompok, mendapat kode gabung, lalu membagikannya kepada anggota.</p>
-</section>
+<section class="container py-5 reveal" id="cara"><h2 class="text-center mb-4">Cara kerja</h2>
+<div class="row g-4" id="steps">
+@foreach ([['user-plus', 'Buat kelompok', 'Daftar sebagai pengelola, dapatkan kode gabung, lalu bagikan kepada anggota.'], ['receipt', 'Buat iuran', 'Tentukan nama, nominal, dan jadwal. Anggota langsung melihat tagihannya.'], ['badge-check', 'Bayar dan verifikasi', 'Anggota mengunggah bukti. Setelah disetujui, saldo bertambah otomatis.']] as $n => [$icon, $title, $text])
+<div class="col-md-4"><button type="button" class="lp-card lp-step-card {{ $n === 0 ? 'on' : '' }}"><span class="d-flex align-items-center"><span class="ico ico-g"><i data-lucide="{{ $icon }}"></i></span><span class="lp-big">0{{ $n + 1 }}</span></span><b class="d-block fs-5 mb-1">{{ $title }}</b><span class="text-secondary">{{ $text }}</span></button></div>
+@endforeach
+</div></section>
 
 <section class="container py-5 reveal"><h2 class="text-center mb-4">Manfaat</h2><div class="row g-4">
-  <div class="col-md-6"><div class="lp-card"><h3 class="h5 fw-bold">Untuk pengelola</h3><p class="mb-0">Tanpa rekap manual. Tunggakan terlihat dan dapat diingatkan lewat WhatsApp.</p></div></div>
-  <div class="col-md-6"><div class="lp-card"><h3 class="h5 fw-bold">Untuk anggota</h3><p class="mb-0">Status pembayaran dan penggunaan kas dapat dipantau kapan saja.</p></div></div>
+@foreach (['Untuk pengelola' => [['calculator', 'Saldo dihitung otomatis tanpa rekap manual'], ['message-circle', 'Tunggakan dapat diingatkan lewat WhatsApp'], ['download', 'Laporan diunduh sebagai PDF atau CSV']], 'Untuk anggota' => [['smartphone', 'Tagihan mudah dilihat dari HP'], ['clock', 'Status dan riwayat pembayaran tercatat'], ['eye', 'Penggunaan kas dapat dipantau']]] as $heading => $items)
+<div class="col-lg-6"><div class="lp-card"><h3 class="h4 fw-bold">{{ $heading }}</h3>@foreach ($items as [$icon, $text])<div class="lp-list"><span class="ico ico-{{ $loop->parent->first ? 'y' : 'g' }}"><i data-lucide="{{ $icon }}"></i></span>{{ $text }}</div>@endforeach</div></div>
+@endforeach
 </div>
-<details class="lp-card mt-4"><summary class="fw-bold">Berapa lama data disimpan?</summary><p class="mb-0 mt-2">Akun dan data kelompok dihapus setelah 6 bulan. Pengelola sebaiknya mengunduh laporan sebelum tanggal tersebut.</p></details></section>
+<div class="row g-3 mt-1">
+@foreach (['Berapa lama data disimpan?' => 'Akun dan data kelompok dihapus setelah 6 bulan. Unduh laporan sebelum tanggal tersebut.', 'Apakah pembayaran otomatis?' => 'Tidak. Anggota mentransfer sendiri, lalu pengelola memeriksa bukti.', 'Siapa yang melihat bukti transfer?' => 'Pemilik bukti, pengelola kelompok, dan pengelola sistem yang memegang database.'] as $q => $a)
+<div class="col-lg-4"><details class="lp-card"><summary class="fw-bold">{{ $q }}</summary><p class="mb-0 mt-2 text-secondary">{{ $a }}</p></details></div>
+@endforeach
+</div></section>
 
-<section class="container py-5 reveal" id="masukan"><div class="lp-card mx-auto" style="max-width:640px">
+<section class="container py-5 reveal" id="masukan"><div class="row g-4">
+<div class="col-lg-5"><div class="book h-100"><h2 class="h2">Bantu kami menjadi lebih baik</h2><p>Setiap pesan dibaca oleh pengelola Patunganku.</p>
+@foreach ([['lightbulb', 'Saran', 'Usulkan fitur yang Anda butuhkan'], ['triangle-alert', 'Kritik', 'Ceritakan bagian yang menyulitkan'], ['circle-help', 'Pertanyaan', 'Sertakan email agar dapat dibalas']] as [$icon, $title, $text])
+<div class="lp-list"><span class="ico ico-y"><i data-lucide="{{ $icon }}"></i></span><div><b class="d-block">{{ $title }}</b><small>{{ $text }}</small></div></div>
+@endforeach
+</div></div>
+<div class="col-lg-7"><div class="lp-card">
   <h2 class="h3">Kritik dan saran</h2><p class="text-secondary">Sampaikan pendapat Anda. Nama dan email boleh dikosongkan.</p>
   @include('partials.errors')
   <form method="post" action="{{ route('feedback.store') }}">@csrf
@@ -77,7 +100,7 @@ html{scroll-behavior:smooth}
     <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <button class="btn btn-primary btn-lg w-100">Kirim pesan</button>
   </form>
-</div></section>
+</div></div></div></section>
 <footer class="text-center py-4" style="background:#0B3B32;color:#fff;border-radius:42px 42px 0 0"><img src="{{ asset('assets/logo-light.svg') }}" alt="Patunganku" height="34"><div class="mt-2">&copy; {{ date('Y') }} Patunganku</div></footer>
 </div>
 @endsection
@@ -100,11 +123,8 @@ html{scroll-behavior:smooth}
         $('list').append(b);
         draw();
     });
-    const steps = document.querySelectorAll('.lp-step');
-    steps.forEach(s => s.onclick = () => {
-        steps.forEach(x => x.classList.toggle('on', x === s));
-        $('stepText').textContent = s.dataset.t;
-    });
+    const steps = document.querySelectorAll('.lp-step-card');
+    steps.forEach(s => s.onclick = () => steps.forEach(x => x.classList.toggle('on', x === s)));
     const hero = $('hero');
     hero.onpointermove = e => {
         const r = hero.getBoundingClientRect();
