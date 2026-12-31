@@ -50,10 +50,9 @@ html{scroll-behavior:smooth}
   linear-gradient(180deg,#F3FCF8,#E4F5EC 55%,#F2FBF6);
   background-size:24px 24px,auto,auto,auto,auto,auto}
 .lp .lp-card{position:relative;overflow:hidden;background:#ffffffd9;backdrop-filter:blur(10px);border:1px solid #fff;box-shadow:0 18px 40px -22px #0B3B3266}
-.lp .lp-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#0E8F66,#2BC48A 45%,#F4B740 75%,#E5604D)}
 .lp .lp-step-card.on{background:linear-gradient(150deg,#fff,#CFF1E1);border-color:#0E8F66}
 .lp section>h2{color:#0B3B32}
-.lp section>h2::after{content:"";display:block;width:64px;height:5px;margin:.7rem auto 0;border-radius:9px;background:linear-gradient(90deg,#0E8F66,#F4B740,#E5604D)}
+.lp section>h2::after{content:"";display:block;width:40px;height:4px;margin:.75rem auto 0;border-radius:9px;background:#0E8F66}
 .lp .lp-nav{background:#ffffffd9}
 </style>
 <div class="lp">
