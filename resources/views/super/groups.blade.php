@@ -1,13 +1,19 @@
 @extends('super.layout')
 @section('title', 'Kelompok')
 @section('content')
-<div class="card table-responsive mb-3"><table class="table align-middle mb-0"><tr><th>Kelompok</th><th>Kode</th><th>Akun</th><th>Aktivitas terakhir</th><th>Sisa</th><th></th></tr>
+<div class="row g-3 mb-3">
 @forelse ($groups as $g)
 @php($s = $stats->get($g->id))
-<tr><td>{{ $g->name }}</td><td>{{ $g->join_code }}</td><td>{{ $s?->total ?? 0 }}</td>
-<td>{{ $s?->seen ? \Illuminate\Support\Carbon::parse($s->seen)->locale('id')->diffForHumans() : 'Belum tercatat' }}</td>
-<td>{{ max(0, (int) now()->diffInDays($g->expires_at)) }} hari</td>
-<td><a class="btn btn-sm btn-primary" href="{{ route('super.group', $g->id) }}">Lihat</a></td></tr>
-@empty <tr><td colspan="6">Belum ada kelompok.</td></tr> @endforelse</table></div>
+@php($left = max(0, (int) now()->diffInDays($g->expires_at)))
+<div class="col-md-6 col-xl-4"><a class="card card-body tile" href="{{ route('super.group', $g->id) }}">
+  <span class="ico ico-g"><i data-lucide="building-2"></i></span>
+  <span class="num">{{ $g->name }}</span>
+  <small class="text-secondary">Kode {{ $g->join_code }} &middot; {{ $s?->total ?? 0 }} akun</small>
+  <small class="text-secondary">Aktif terakhir: {{ $s?->seen ? \Illuminate\Support\Carbon::parse($s->seen)->locale('id')->diffForHumans() : 'belum tercatat' }}</small>
+  <span class="badge {{ $left <= 30 ? 'bg-warning text-dark' : 'bg-success' }} align-self-start mt-2">Sisa {{ $left }} hari</span>
+</a></div>
+@empty <p class="text-secondary">Belum ada kelompok.</p>
+@endforelse
+</div>
 {{ $groups->links() }}
 @endsection

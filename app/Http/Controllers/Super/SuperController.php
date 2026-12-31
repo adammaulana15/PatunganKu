@@ -44,13 +44,30 @@ class SuperController extends Controller
 
     public function dashboard()
     {
+        $days = collect(range(13, 0))->map(fn (int $i) => today()->subDays($i));
+        $visits = DB::table('visit_stats')->where('day', '>=', today()->subDays(13)->toDateString())->get()
+            ->keyBy(fn ($v) => substr((string) $v->day, 0, 10));
+
         return view('super.dashboard', [
-            'users' => User::count(),
-            'groups' => OrganizationSetting::count(),
-            'online' => User::where('last_seen_at', '>=', now()->subMinutes(5))->count(),
-            'proofMb' => round(DB::table('payment_proofs')->selectRaw('sum(length(content)) as total')->value('total') / 1048576, 2),
-            'visits' => DB::table('visit_stats')->orderByDesc('day')->limit(14)->get(),
-            'totalViews' => DB::table('visit_stats')->sum('views'),
+            'stats' => [
+                ['Total akun', User::count(), 'users', 'g', []],
+                ['Kelompok', OrganizationSetting::count(), 'building-2', 'g', null],
+                ['Online sekarang', User::where('last_seen_at', '>=', now()->subMinutes(5))->count(), 'wifi', 'g', []],
+                ['Daftar 7 hari terakhir', User::where('created_at', '>=', now()->subDays(7))->count(), 'user-plus', 'y', []],
+                ['Aktif 7 hari', User::where('last_seen_at', '>=', now()->subDays(7))->count(), 'activity', 'y', []],
+                ['Tidak aktif 30 hari', User::where('last_seen_at', '<', now()->subDays(30))->count(), 'moon', 'c', ['offline' => 30]],
+                ['Halaman dibuka', (int) DB::table('visit_stats')->sum('views'), 'mouse-pointer-click', 'y', null],
+                ['Bukti transfer (MB)', round(DB::table('payment_proofs')->selectRaw('sum(length(content)) as total')->value('total') / 1048576, 2), 'hard-drive', 'c', null],
+            ],
+            'chart' => [
+                'labels' => $days->map->format('d/m'),
+                'signups' => $days->map(fn ($d) => User::whereDate('created_at', $d)->count()),
+                'visitors' => $days->map(fn ($d) => (int) ($visits->get($d->toDateString())->visitors ?? 0)),
+                'views' => $days->map(fn ($d) => (int) ($visits->get($d->toDateString())->views ?? 0)),
+                'roles' => [User::where('role', 'admin')->count(), User::where('role', 'member')->count()],
+            ],
+            'expiring' => OrganizationSetting::where('expires_at', '<=', now()->addDays(30))->orderBy('expires_at')->limit(5)->get(),
+            'recent' => User::whereNotNull('last_seen_at')->orderByDesc('last_seen_at')->limit(6)->get(),
         ]);
     }
 
@@ -67,26 +84,9 @@ class SuperController extends Controller
                 ->orWhere(fn ($n) => $n->whereNull('last_seen_at')->where('created_at', '<', now()->subDays($days)))))
             ->latest()->paginate(20)->withQueryString();
 
-        $signups = collect(range(13, 0))->map(function (int $i) {
-            $day = today()->subDays($i);
-
-            return ['label' => $day->format('d/m'), 'total' => User::whereDate('created_at', $day)->count()];
-        });
-
         return view('super.users', [
             'users' => $users,
             'groups' => OrganizationSetting::whereKey($users->pluck('organization_id'))->get()->keyBy('id'),
-            'signups' => $signups,
-            'admins' => User::where('role', 'admin')->count(),
-            'members' => User::where('role', 'member')->count(),
-            'stats' => [
-                'Total akun' => User::count(),
-                'Online sekarang' => User::where('last_seen_at', '>=', now()->subMinutes(5))->count(),
-                'Aktif 7 hari' => User::where('last_seen_at', '>=', now()->subDays(7))->count(),
-                'Daftar 7 hari terakhir' => User::where('created_at', '>=', now()->subDays(7))->count(),
-                'Tidak aktif 30 hari' => User::where('last_seen_at', '<', now()->subDays(30))->count(),
-                'Belum tercatat aktif' => User::whereNull('last_seen_at')->count(),
-            ],
         ]);
     }
 

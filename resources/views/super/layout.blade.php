@@ -1,13 +1,25 @@
 @extends('layouts.base')
 @section('body')
-<nav class="navbar p-3" style="background:#0B3B32">
-  <div class="container flex-wrap gap-2">
-    <b class="text-white me-auto">Super Admin</b>
-    @foreach (['super.dashboard' => 'Ringkasan', 'super.users' => 'Pengguna', 'super.groups' => 'Kelompok'] as $route => $label)
-    <a class="btn btn-sm {{ request()->routeIs($route) ? 'btn-warning' : 'btn-outline-light' }}" href="{{ route($route) }}">{{ $label }}</a>
-    @endforeach
-    <form method="post" action="{{ route('super.logout') }}">@csrf<button class="btn btn-sm btn-danger">Keluar</button></form>
+@php($menu = ['super.dashboard' => ['Ringkasan', 'layout-dashboard'], 'super.users' => ['Pengguna', 'users'], 'super.groups' => ['Kelompok', 'building-2']])
+<div class="d-lg-flex">
+  <aside class="offcanvas-lg offcanvas-start side" id="side">
+    <div class="p-3 w-100">
+      <img src="{{ asset('assets/logo-light.svg') }}" alt="Patunganku" height="34">
+      <div class="badge bg-warning text-dark d-block my-3 py-2">SUPER ADMIN</div>
+      <nav class="nav flex-column gap-1">
+        @foreach ($menu as $route => [$label, $icon])
+        <a class="nav-link py-2 {{ request()->routeIs($route) || ($route === 'super.groups' && request()->routeIs('super.group')) ? 'active' : '' }}" href="{{ route($route) }}"><i data-lucide="{{ $icon }}"></i> {{ $label }}</a>
+        @endforeach
+        <form method="post" action="{{ route('super.logout') }}">@csrf<button class="btn w-100 text-start py-2"><i data-lucide="log-out"></i> Keluar</button></form>
+      </nav>
+    </div>
+  </aside>
+  <div class="flex-grow-1" style="min-width:0">
+    <header class="d-flex align-items-center gap-3 bg-white border-bottom p-3">
+      <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#side" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <h1 class="h4 mb-0">@yield('title')</h1>
+    </header>
+    <main class="p-3 p-lg-4">@include('partials.errors') @yield('content')</main>
   </div>
-</nav>
-<main class="container py-4">@include('partials.errors') @yield('content')</main>
+</div>
 @endsection
