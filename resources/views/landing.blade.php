@@ -17,7 +17,10 @@ html{scroll-behavior:smooth}
 .lp-big{font-size:2.4rem;font-weight:800;color:#DCE7E1;margin-left:auto}
 .lp-nav{position:sticky;top:0;z-index:30;background:#ffffffcc;backdrop-filter:blur(14px)}
 .lp-hero{color:#fff;padding:4rem 0 6rem;background:radial-gradient(circle at var(--x,100%) var(--y,100%),#F4B74055,transparent 35%),radial-gradient(circle at 90% 0,#17A97899,transparent 55%),#0B3B32;border-radius:0 0 42px 42px}
-.lp-hero h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.08}
+.lp-hero h1{font-size:clamp(1.85rem,3.2vw,2.9rem);line-height:1.22;letter-spacing:-.015em;max-width:22ch;text-wrap:balance}
+.lp-hero h1 span{color:#F4B740}
+.lp-pill{display:inline-block;border:1px solid #ffffff40;background:#ffffff14;border-radius:999px;padding:.35rem .9rem;font-size:.82rem;font-weight:600}
+.lp-lead{max-width:34rem;font-size:1rem;line-height:1.75;color:#ffffffcc}
 .lp-glass{background:#fff;color:#13261F;border-radius:28px;padding:1.5rem;box-shadow:0 30px 60px -20px #00000066;animation:float 6s ease-in-out infinite}
 .lp-glass:hover,.lp-glass:focus-within{animation-play-state:paused}
 .lp-row{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:#F4F7F5;border-radius:14px;padding:.7rem 1rem;margin-top:.5rem;color:inherit;transition:.2s}
@@ -40,10 +43,11 @@ html{scroll-behavior:smooth}
 
 <header class="lp-hero" id="hero"><div class="container"><div class="row g-5 align-items-center">
   <div class="col-lg-7">
-    <h1>Kelola Kas Organisasi Lebih Mudah dan Transparan.</h1>
-    <p class="fs-5 my-4" style="max-width:36rem">Sistem pencatatan kas dan iuran anggota yang membantu organisasi mengelola keuangan secara digital, praktis, dan transparan.</p>
-    <a class="btn btn-lg btn-warning fw-bold" href="{{ route('register') }}">Buat kelompok gratis</a>
-    <a class="btn btn-lg btn-outline-light ms-1" href="#cara">Lihat cara kerja</a>
+    <span class="lp-pill mb-3">Kas dan iuran dalam satu tempat</span>
+    <h1>Kelola Kas Organisasi <span>Lebih Mudah dan Transparan.</span></h1>
+    <p class="lp-lead mt-3 mb-4">Sistem pencatatan kas dan iuran anggota yang membantu organisasi mengelola keuangan secara digital, praktis, dan transparan.</p>
+    <a class="btn btn-warning fw-bold px-4 py-2" href="{{ route('register') }}">Buat kelompok gratis</a>
+    <a class="btn btn-outline-light px-4 py-2 ms-1" href="#cara">Lihat cara kerja</a>
   </div>
   <div class="col-lg-5"><div class="lp-glass ms-lg-auto" style="max-width:560px">
     <small>Coba ketuk anggota (simulasi)</small>
@@ -52,6 +56,12 @@ html{scroll-behavior:smooth}
     <div id="list"></div>
   </div></div>
 </div></div></header>
+
+<div class="container lp-strip"><div class="row g-3">
+@foreach ([['school', 'Kelas', 'Iuran kas dan kegiatan', 'g'], ['building-2', 'Organisasi', 'Iuran anggota rutin', 'y'], ['bike', 'Komunitas', 'Kaos, acara, dan patungan', 'c'], ['home', 'Warga', 'Iuran lingkungan', 'g']] as [$icon, $title, $text, $tone])
+<div class="col-6 col-lg-3"><div class="lp-card"><span class="ico ico-{{ $tone }}"><i data-lucide="{{ $icon }}"></i></span><div><b class="d-block">{{ $title }}</b><small class="text-secondary">{{ $text }}</small></div></div></div>
+@endforeach
+</div></div>
 
 <section class="container py-5" id="fitur"><h2 class="text-center mb-4">Fitur unggulan</h2><div class="row g-4">
 @foreach ([['calendar-clock', 'Iuran fleksibel', 'Harian, mingguan, bulanan, atau sekali bayar.'], ['upload-cloud', 'Bukti transfer', 'Diunggah anggota dan hanya dilihat pemilik serta pengelola.'], ['line-chart', 'Laporan jelas', 'Grafik kas serta unduhan PDF dan CSV.'], ['key-round', 'Kode gabung', 'Data setiap kelompok terpisah.'], ['palette', 'Warna sendiri', 'Dashboard mengikuti warna kelompok Anda.'], ['eye', 'Kas transparan', 'Anggota dapat memantau pemasukan dan pengeluaran.']] as [$icon, $title, $text])
