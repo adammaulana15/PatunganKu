@@ -27,6 +27,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', fn () => redirect()->route(
         auth()->user()->isAdmin() ? 'admin.dashboard' : 'member.dashboard'
     ))->name('dashboard');
+    Route::controller(\App\Http\Controllers\PhotoController::class)->group(function () {
+        Route::get('/foto-profil', 'edit')->name('photo.edit');
+        Route::get('/foto-saya', 'show')->name('photo.show');
+        Route::post('/foto-profil', 'update')->name('photo.update');
+        Route::delete('/foto-profil', 'destroy')->name('photo.destroy');
+    });
     Route::get('/payment-proofs/{bill}', PaymentProofController::class)->name('payment-proofs.show');
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {

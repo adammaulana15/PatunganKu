@@ -22,7 +22,7 @@ class TrackActivity
 
         $response = $next($request);
 
-        if ($request->isMethod('GET') && $response->getStatusCode() === 200 && ! $request->is('superadmin*', 'payment-proofs/*', 'up')) {
+        if ($request->isMethod('GET') && $response->getStatusCode() === 200 && ! $request->is('superadmin*', 'payment-proofs/*', 'foto-saya', 'up')) {
             $day = now()->toDateString();
             $newVisitor = $request->session()->get('visited_on') !== $day;
             $request->session()->put('visited_on', $day);
