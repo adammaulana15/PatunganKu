@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <style>
 html{scroll-behavior:smooth}
-.lp{font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden}
+.lp{font-family:'Plus Jakarta Sans',sans-serif;overflow-x:clip}
 .lp h1,.lp h2{font-weight:800;letter-spacing:-.02em}
 .lp section{scroll-margin-top:80px;padding-top:2.25rem!important;padding-bottom:2.25rem!important}
 .lp .container{max-width:1480px;padding-left:clamp(1rem,4vw,3rem);padding-right:clamp(1rem,4vw,3rem)}
@@ -40,6 +40,21 @@ html{scroll-behavior:smooth}
   .lp-glass{padding:1.1rem;border-radius:20px;animation:none}
   .lp-nav .btn{padding:.35rem .8rem;font-size:.85rem}.lp-nav img{height:30px}
 }
+/* Latar dengan warna identitas: pinus, zamrud, emas, koral */
+.lp{position:relative;background-color:#EAF8F1;background-image:
+  radial-gradient(circle,#0E8F6624 1.3px,transparent 1.5px),
+  radial-gradient(ellipse 45rem 32rem at 0% 28%,#2BC48A40,transparent 70%),
+  radial-gradient(ellipse 40rem 30rem at 100% 45%,#F4B74038,transparent 70%),
+  radial-gradient(ellipse 42rem 30rem at 8% 68%,#E5604D26,transparent 70%),
+  radial-gradient(ellipse 50rem 36rem at 100% 85%,#0E8F6633,transparent 70%),
+  linear-gradient(180deg,#F3FCF8,#E4F5EC 55%,#F2FBF6);
+  background-size:24px 24px,auto,auto,auto,auto,auto}
+.lp .lp-card{position:relative;overflow:hidden;background:#ffffffd9;backdrop-filter:blur(10px);border:1px solid #fff;box-shadow:0 18px 40px -22px #0B3B3266}
+.lp .lp-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#0E8F66,#2BC48A 45%,#F4B740 75%,#E5604D)}
+.lp .lp-step-card.on{background:linear-gradient(150deg,#fff,#CFF1E1);border-color:#0E8F66}
+.lp section>h2{color:#0B3B32}
+.lp section>h2::after{content:"";display:block;width:64px;height:5px;margin:.7rem auto 0;border-radius:9px;background:linear-gradient(90deg,#0E8F66,#F4B740,#E5604D)}
+.lp .lp-nav{background:#ffffffd9}
 </style>
 <div class="lp">
 <nav class="lp-nav"><div class="container d-flex align-items-center gap-3 py-2">
