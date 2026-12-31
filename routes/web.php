@@ -85,3 +85,13 @@ Route::prefix('superadmin')->name('super.')->controller(\App\Http\Controllers\Su
         Route::delete('/groups/{id}', 'destroyGroup')->name('group.destroy');
     });
 });
+
+Route::post('/masukan', [\App\Http\Controllers\FeedbackController::class, 'store'])
+    ->middleware('throttle:5,10,feedback')->name('feedback.store');
+
+Route::prefix('superadmin/masukan')->name('super.feedback')->middleware(\App\Http\Middleware\SuperAdmin::class)
+    ->controller(\App\Http\Controllers\FeedbackController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::patch('/{id}', 'read')->name('.read');
+        Route::delete('/{id}', 'destroy')->name('.destroy');
+    });

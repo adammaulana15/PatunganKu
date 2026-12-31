@@ -1,6 +1,6 @@
 @extends('layouts.base')
 @section('body')
-@php($menu = ['super.dashboard' => ['Ringkasan', 'layout-dashboard'], 'super.users' => ['Pengguna', 'users'], 'super.groups' => ['Kelompok', 'building-2']])
+@php($menu = ['super.dashboard' => ['Ringkasan', 'layout-dashboard'], 'super.users' => ['Pengguna', 'users'], 'super.groups' => ['Kelompok', 'building-2'], 'super.feedback' => ['Kritik & Saran'.(($unread = \Illuminate\Support\Facades\DB::table('feedback')->whereNull('read_at')->count()) ? " ($unread)" : ''), 'message-square']])
 <div class="d-lg-flex">
   <aside class="offcanvas-lg offcanvas-start side" id="side">
     <div class="side-inner">
