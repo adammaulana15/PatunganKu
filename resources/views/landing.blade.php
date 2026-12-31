@@ -53,12 +53,6 @@ html{scroll-behavior:smooth}
   </div></div>
 </div></div></header>
 
-<div class="container lp-strip"><div class="row g-3">
-@foreach ([['school', 'Kelas', 'Iuran kas dan kegiatan', 'g'], ['building-2', 'Organisasi', 'Iuran anggota rutin', 'y'], ['bike', 'Komunitas', 'Kaos, acara, dan patungan', 'c'], ['home', 'Warga', 'Iuran lingkungan', 'g']] as [$icon, $title, $text, $tone])
-<div class="col-6 col-lg-3"><div class="lp-card"><span class="ico ico-{{ $tone }}"><i data-lucide="{{ $icon }}"></i></span><div><b class="d-block">{{ $title }}</b><small class="text-secondary">{{ $text }}</small></div></div></div>
-@endforeach
-</div></div>
-
 <section class="container py-5" id="fitur"><h2 class="text-center mb-4">Fitur unggulan</h2><div class="row g-4">
 @foreach ([['calendar-clock', 'Iuran fleksibel', 'Harian, mingguan, bulanan, atau sekali bayar.'], ['upload-cloud', 'Bukti transfer', 'Diunggah anggota dan hanya dilihat pemilik serta pengelola.'], ['line-chart', 'Laporan jelas', 'Grafik kas serta unduhan PDF dan CSV.'], ['key-round', 'Kode gabung', 'Data setiap kelompok terpisah.'], ['palette', 'Warna sendiri', 'Dashboard mengikuti warna kelompok Anda.'], ['eye', 'Kas transparan', 'Anggota dapat memantau pemasukan dan pengeluaran.']] as [$icon, $title, $text])
 <div class="col-sm-6 col-lg-4 reveal"><div class="lp-card"><span class="ico ico-g"><i data-lucide="{{ $icon }}"></i></span><h3 class="h5 fw-bold">{{ $title }}</h3><p class="mb-0 text-secondary">{{ $text }}</p></div></div>
