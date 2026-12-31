@@ -16,15 +16,19 @@ class OrganizationPurger
         $expired = OrganizationSetting::withoutGlobalScopes()->where('expires_at', '<=', now())->get();
 
         foreach ($expired as $organization) {
-            $id = $organization->id;
-            // Urutan penting karena ada foreign key.
-            DB::transaction(function () use ($id) {
-                Transaction::withoutGlobalScopes()->where('organization_id', $id)->delete();
-                DuesBill::withoutGlobalScopes()->where('organization_id', $id)->delete();
-                Member::withoutGlobalScopes()->where('organization_id', $id)->delete();
-                User::where('organization_id', $id)->delete();
-                OrganizationSetting::withoutGlobalScopes()->whereKey($id)->delete();
-            });
+            $this->purge($organization->id);
         }
+    }
+
+    public function purge(int $id): void
+    {
+        // Urutan penting karena ada foreign key.
+        DB::transaction(function () use ($id) {
+            Transaction::withoutGlobalScopes()->where('organization_id', $id)->delete();
+            DuesBill::withoutGlobalScopes()->where('organization_id', $id)->delete();
+            Member::withoutGlobalScopes()->where('organization_id', $id)->delete();
+            User::where('organization_id', $id)->delete();
+            OrganizationSetting::withoutGlobalScopes()->whereKey($id)->delete();
+        });
     }
 }

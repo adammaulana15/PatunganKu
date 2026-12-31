@@ -63,3 +63,19 @@ Route::middleware('auth')->group(function () {
         Route::post('/bills/{bill}/pay', 'pay')->name('pay');
     });
 });
+
+Route::prefix('superadmin')->name('super.')->controller(\App\Http\Controllers\Super\SuperController::class)->group(function () {
+    Route::get('/login', 'loginForm')->name('login');
+    Route::post('/login', 'login')->middleware('throttle:5,1');
+
+    Route::middleware(\App\Http\Middleware\SuperAdmin::class)->group(function () {
+        Route::post('/logout', 'logout')->name('logout');
+        Route::get('/', 'dashboard')->name('dashboard');
+        Route::get('/users', 'users')->name('users');
+        Route::delete('/users/{user}', 'destroyUser')->name('users.destroy');
+        Route::get('/groups', 'groups')->name('groups');
+        Route::get('/groups/{id}', 'group')->name('group');
+        Route::post('/groups/{id}/extend', 'extend')->name('group.extend');
+        Route::delete('/groups/{id}', 'destroyGroup')->name('group.destroy');
+    });
+});

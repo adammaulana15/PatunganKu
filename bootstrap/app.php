@@ -15,7 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Render meneruskan HTTPS lewat proxy.
         $middleware->trustProxies(at: '*');
         $middleware->alias(['role' => EnsureRole::class]);
-        $middleware->web(append: [\App\Http\Middleware\PurgeExpiredOrganizations::class, \App\Http\Middleware\GenerateRecurringBills::class]);
+        $middleware->web(append: [\App\Http\Middleware\PurgeExpiredOrganizations::class, \App\Http\Middleware\GenerateRecurringBills::class, \App\Http\Middleware\TrackActivity::class]);
         $middleware->redirectGuestsTo('/login');
         $middleware->redirectUsersTo('/dashboard');
     })

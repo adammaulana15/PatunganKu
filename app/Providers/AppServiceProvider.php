@@ -15,6 +15,8 @@ class AppServiceProvider extends ServiceProvider
         config(['app.timezone' => 'Asia/Pontianak']);
         date_default_timezone_set('Asia/Pontianak');
         Paginator::useBootstrapFive();
+        // Pembatas percobaan login harus tersimpan, walau CACHE_STORE=array.
+        config(['cache.limiter' => 'database']);
         Blade::directive('rp', fn ($e) => "<?php echo 'Rp '.number_format((float) ($e), 0, ',', '.'); ?>");
     }
 }
