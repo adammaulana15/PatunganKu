@@ -3,8 +3,8 @@
 @php
 $user = auth()->user();
 $menu = $user->isAdmin()
-    ? [['admin.dashboard','Dashboard','layout-dashboard'],['admin.members.index','Data Anggota','users'],['admin.bills.index','Tagihan Iuran','receipt'],['admin.payments.index','Pembayaran','credit-card'],['admin.transactions.index','Transaksi Kas','wallet'],['admin.reports.index','Laporan Keuangan','file-text'],['admin.settings.edit','Pengaturan','settings']]
-    : [['member.dashboard','Dashboard','layout-dashboard'],['member.profile','Profil Saya','user'],['member.bills','Tagihan Saya','receipt'],['member.history','Riwayat','history'],['member.transparency','Transparansi Kas','wallet']];
+    ? [['admin.dashboard','Dashboard','layout-dashboard'],['admin.members.index','Data Anggota','users'],['admin.bills.index','Tagihan Iuran','receipt'],['admin.payments.index','Pembayaran','credit-card'],['admin.transactions.index','Transaksi Kas','wallet'],['admin.reports.index','Laporan Keuangan','file-text'],['chat.index','Chat','message-circle'],['admin.settings.edit','Pengaturan','settings']]
+    : [['member.dashboard','Dashboard','layout-dashboard'],['member.profile','Profil Saya','user'],['member.bills','Tagihan Saya','receipt'],['member.history','Riwayat','history'],['member.transparency','Transparansi Kas','wallet'],['chat.index','Chat','message-circle']];
 $notif = $user->isAdmin() ? \App\Models\DuesBill::where('status','pending')->count() : $user->member->bills()->where('status','unpaid')->count();
 $theme = \App\Models\OrganizationSetting::first()?->themeShades();
 @endphp
@@ -39,6 +39,8 @@ a.tile:hover{border-color:{{ $theme[1] }}}
       <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#side"><i data-lucide="menu"></i></button>
       <div class="me-auto"><h1 class="h5 mb-0">@yield('title')</h1><small class="text-secondary">{{ $user->isAdmin() ? 'Admin' : 'Anggota' }} / @yield('title')</small></div>
       <a class="text-secondary" title="Notifikasi" href="{{ route($user->isAdmin() ? 'admin.payments.index' : 'member.bills', $user->isAdmin() ? ['status' => 'pending'] : []) }}"><i data-lucide="bell"></i>@if ($notif)<span class="badge bg-danger">{{ $notif }}</span>@endif</a>
+      @php($chatUnread = \App\Http\Controllers\ChatController::unreadTotal($user))
+      <a class="text-secondary" href="{{ route('chat.index') }}" title="Chat"><i data-lucide="message-circle"></i>@if ($chatUnread)<span class="badge bg-danger">{{ $chatUnread }}</span>@endif</a>
       <a class="user-chip" href="{{ route($user->isAdmin() ? 'photo.edit' : 'member.profile') }}" title="Profil saya">
         <span class="user-name"><b>{{ $user->name }}</b><small>{{ $user->isAdmin() ? 'Bendahara' : 'Anggota' }}</small></span>
         @include('partials.avatar', ['size' => 48])

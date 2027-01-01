@@ -95,3 +95,19 @@ Route::prefix('superadmin/masukan')->name('super.feedback')->middleware(\App\Htt
         Route::patch('/{id}', 'read')->name('.read');
         Route::delete('/{id}', 'destroy')->name('.destroy');
     });
+
+Route::middleware(['auth', 'throttle:120,1,chat'])->prefix('chat')->name('chat.')->controller(\App\Http\Controllers\ChatController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/messages', 'messages')->name('messages');
+    Route::post('/messages', 'send')->name('send');
+    Route::delete('/messages/{id}', 'destroy')->name('destroy');
+    Route::post('/messages/{id}/pin', 'pin')->name('pin');
+});
+
+// Developer hanya dapat mengakses chat grup, bukan chat pribadi.
+Route::prefix('superadmin/chat/{group}')->name('super.chat.')->middleware(\App\Http\Middleware\SuperAdmin::class)
+    ->controller(\App\Http\Controllers\ChatController::class)->group(function () {
+        Route::get('/', 'developer')->name('index');
+        Route::get('/messages', 'developerMessages')->name('messages');
+        Route::post('/messages', 'developerSend')->name('send');
+    });

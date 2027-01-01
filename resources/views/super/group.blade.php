@@ -4,6 +4,7 @@
 <h1 class="h4">{{ $group->name }}</h1>
 <p>Kode {{ $group->join_code }} &middot; Saldo @rp($balance) &middot; Berakhir {{ $group->expires_at->format('d-m-Y') }}</p>
 <div class="d-flex flex-wrap gap-2 mb-3">
+<a class="btn btn-outline-secondary" href="{{ route('super.chat.index', $group->id) }}"><i data-lucide="message-circle"></i> Chat grup</a>
 <form method="post" action="{{ route('super.group.extend', $group->id) }}">@csrf<button class="btn btn-primary">Perpanjang 6 bulan</button></form>
 <form class="d-flex gap-2" method="post" action="{{ route('super.group.destroy', $group->id) }}" data-confirm="Hapus kelompok dan SELURUH datanya?">@csrf @method('DELETE')<input class="form-control" name="confirm" placeholder="Ketik kode untuk hapus" required><button class="btn btn-danger text-nowrap">Hapus kelompok</button></form>
 </div>
